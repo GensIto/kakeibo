@@ -1,4 +1,4 @@
-import { TransactionsResponse } from "@/app/api/transactions/route";
+import { TransactionsResponse } from "@/app/api/transactions/types";
 import Link from "next/link";
 
 const fetchTransactions = async (): Promise<TransactionsResponse> => {
