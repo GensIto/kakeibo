@@ -6,6 +6,9 @@ from sqlalchemy.ext.asyncio import create_async_engine
 from alembic import context
 from app.config import settings
 from app.models.base import Base
+from app.models.transaction import (
+    Transaction,  # noqa: F401 — Alembic がメタデータに載せるため
+)
 
 config = context.config
 if config.config_file_name is not None:
