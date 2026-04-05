@@ -1,4 +1,5 @@
 import { TransactionsResponse } from "@/app/api/transactions/types";
+import { LinkRow } from "@/app/components/LinkRow";
 import Link from "next/link";
 
 const fetchTransactions = async (): Promise<TransactionsResponse> => {
@@ -17,6 +18,7 @@ export default async function TransactionsPage() {
 
   return (
     <div className="min-h-dvh bg-zinc-50 px-6 py-10 text-zinc-900 dark:bg-black dark:text-zinc-50">
+      <Link href="/transactions/new">新規作成</Link>
       <div className="mx-auto w-full max-w-4xl space-y-6">
         {items.length === 0 ? (
           <div className="rounded-box border border-zinc-200 bg-white p-6 text-sm text-zinc-600 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300">
@@ -37,14 +39,7 @@ export default async function TransactionsPage() {
               </thead>
               <tbody>
                 {items.map((tx) => (
-                  <Link href={`/transactions/${tx.id}`} key={tx.id}>
-                    <tr key={tx.id}>
-                      <th>{tx.id}</th>
-                      <td>{tx.date}</td>
-                      <td>{tx.type}</td>
-                      <td>{tx.category}</td>
-                    </tr>
-                  </Link>
+                  <LinkRow key={tx.id} tx={tx} />
                 ))}
               </tbody>
             </table>

@@ -3,7 +3,7 @@ export const mockTransactions = [
     id: "tx_001",
     date: "2026-04-01",
     type: "income",
-    category: "給与",
+    category: "food",
     amount: 320000,
     memo: "3月分",
   },
@@ -11,7 +11,7 @@ export const mockTransactions = [
     id: "tx_002",
     date: "2026-04-02",
     type: "expense",
-    category: "食費",
+    category: "transportation",
     amount: 4860,
     memo: "スーパー",
   },
@@ -19,8 +19,8 @@ export const mockTransactions = [
     id: "tx_003",
     date: "2026-04-03",
     type: "expense",
-    category: "交通",
+    category: "entertainment",
     amount: 680,
     memo: "電車",
   },
-] as const;
+];

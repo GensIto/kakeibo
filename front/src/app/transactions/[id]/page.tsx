@@ -1,4 +1,5 @@
 import { Transaction } from "@/app/api/transactions/types";
+import Link from "next/link";
 
 const fetchTransaction = async (id: string): Promise<Transaction> => {
   const res = await fetch(
@@ -22,6 +23,7 @@ export default async function TransactionPage({
 
   return (
     <div className="min-h-dvh bg-zinc-50 px-6 py-10 text-zinc-900 dark:bg-black dark:text-zinc-50">
+      <Link href="/transactions">戻る</Link>
       <div className="mx-auto w-full max-w-4xl space-y-6">
         <div className="overflow-x-auto">
           <table className="table">
@@ -37,6 +39,7 @@ export default async function TransactionPage({
             </thead>
             <tbody>
               <tr key={transaction.id}>
+                <th>{transaction.id}</th>
                 <td>{transaction.date}</td>
                 <td>{transaction.type}</td>
                 <td>{transaction.category}</td>
